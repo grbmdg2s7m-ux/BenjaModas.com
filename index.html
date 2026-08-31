@@ -89,6 +89,38 @@
   .order-row .n { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:17px; color:var(--gold-deep); }
   .order-row .m { font-size:12px; color:#a89878; }
   .order-total { display:flex; justify-content:space-between; padding:20px 24px; background:var(--ivory); font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--gold-deep); }
+
+  /* ===== TRUST BAR ===== */
+  .trust { background:#fff; border-top:1px solid var(--blush); border-bottom:1px solid var(--blush); padding:12px 14px; }
+  .trust-inner { max-width:920px; margin:0 auto; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .trust-item { display:flex; align-items:center; gap:6px; font-size:11px; letter-spacing:.04em; color:#8a7d6f; white-space:nowrap; }
+  .trust-item svg { width:14px; height:14px; flex:0 0 14px; }
+
+  /* ===== TOOLBAR ===== */
+  .toolbar { position:sticky; top:0; z-index:18; background:var(--ivory); padding:12px 0 10px; border-bottom:1px solid var(--blush); }
+  .toolbar-inner { max-width:920px; margin:0 auto; padding:0 20px; }
+  .searchbox { position:relative; }
+  .searchbox input { width:100%; height:46px; border:1px solid var(--blush); background:#fff; border-radius:24px; padding:0 44px 0 18px; font-size:15px; color:var(--charcoal); font-family:'Jost',sans-serif; }
+  .searchbox input::placeholder { color:#bcae95; }
+  .searchbox input:focus { outline:none; border-color:var(--gold); }
+  .searchbox .ico { position:absolute; right:16px; top:50%; transform:translateY(-50%); width:17px; height:17px; opacity:.5; pointer-events:none; }
+  .chips { display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding-bottom:2px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; border:1px solid var(--blush); background:#fff; color:#8a7d6f; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:9px 16px; border-radius:22px; cursor:pointer; font-family:'Jost',sans-serif; }
+  .chip.active { background:var(--charcoal); color:var(--gold); border-color:var(--charcoal); }
+  .count-line { max-width:920px; margin:14px auto 0; padding:0 20px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#a89878; }
+  .empty { text-align:center; padding:60px 20px; color:#a89878; }
+  .empty b { display:block; font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--gold-deep); margin-bottom:6px; }
+
+  /* ===== CARD EXTRAS ===== */
+  .stock-tag { position:absolute; top:12px; left:12px; background:#B4472F; color:#fff; font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:6px 12px; border-radius:20px; z-index:5; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .launch-tag.stacked { top:44px; }
+  .meta-row { display:flex; justify-content:center; gap:14px; margin:8px 0 2px; font-size:11px; color:#a89878; letter-spacing:.04em; }
+  .pix-line { font-size:12px; color:#5c8a5c; margin:2px 0 0; }
+  .pix-line b { color:#4a7a4a; }
+
+  /* ===== CART SHEET EXTRAS ===== */
+  .sheet-note { font-size:12px; color:#8a7d6f; background:var(--ivory); border-radius:5px; padding:10px 12px; margin:0 0 14px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -111,6 +143,26 @@
     </div>
   </header>
   <div class="rule"></div>
+
+  <div class="trust">
+    <div class="trust-inner">
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#C7A354" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg> Pagamento via PIX</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#C7A354" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Enviamos para todo Brasil</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="#C7A354" stroke-width="1.6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10"/><path d="M22 4L12 14.01l-3-3"/></svg> Atendimento direto no WhatsApp</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="searchbox">
+        <input type="search" id="searchInput" placeholder="Buscar peça, cor ou estampa..." autocomplete="off">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#8a7d6f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <div class="count-line" id="countLine"></div>
   <main><div class="grid" id="grid"></div></main>
   <footer>Benja Modas · Atendimento via WhatsApp</footer>
   <div class="cart-bar">
@@ -125,6 +177,7 @@
   <div class="sheet">
     <h3>Seu pedido</h3>
     <p class="preview-note" id="previewNote">⚠️ Testando no preview: o link do pedido só funciona depois de publicar o site (Netlify, Vercel, etc). A lista e o total já chegam certinho.</p>
+    <p class="sheet-note">Confira as peças abaixo. Ao enviar, seu pedido chega prontinho no nosso WhatsApp e confirmamos disponibilidade e frete.</p>
     <div id="cartLines"></div>
     <div class="total2"><span>Total</span><span id="sheetTotal"></span></div>
     <a class="wa-btn" id="waLink" target="_blank" rel="noopener">
@@ -400,6 +453,48 @@ const products = [
   }
 ];
 
+/* ============================================================
+   CONFIGURAÇÃO — edite estas listas quando quiser
+   ============================================================ */
+
+// Categoria de cada produto. Opções: "vestidos" | "conjuntos"
+const CATEGORIA = {
+  vestido_tomara_que_caia: "vestidos",
+  conjunto_corset: "conjuntos",
+  vestido_floral: "vestidos",
+  vestido_frente_unica: "vestidos",
+  vestido_frente_unica_floral: "vestidos",
+  vestido_v_elastex: "vestidos",
+  vestido_v_cereja: "vestidos",
+  vestido_longo_listrado_floral: "vestidos",
+  vestido_longo_limao: "vestidos",
+  vestido_longo_florzinha: "vestidos",
+  conjunto_pantalon_cropet: "conjuntos",
+  conjunto_pantalona_ziper_lateral: "conjuntos",
+  conjunto_cropet_estampado: "conjuntos",
+  vestido_longo_halter: "vestidos",
+  vestido_frente_unica_varias_estampas: "vestidos",
+  vestido_longo_floral_princesa: "vestidos"
+};
+
+// NOVIDADES: ids que aparecem na aba "Lançamentos".
+const NOVIDADES = [
+  "vestido_longo_floral_princesa",
+  "vestido_frente_unica_varias_estampas",
+  "vestido_longo_halter",
+  "conjunto_pantalona_ziper_lateral",
+  "conjunto_cropet_estampado"
+];
+
+// ÚLTIMAS PEÇAS: só coloque aqui os ids que REALMENTE estão acabando.
+// Aviso falso destrói a confiança da cliente — use com verdade.
+const ULTIMAS_PECAS = [];
+
+// Desconto no PIX (0 = desligado). Ex.: 5 mostra "R$ X no PIX".
+const DESCONTO_PIX = 0;
+
+/* ============================================================ */
+
 const productMap = Object.fromEntries(products.map(p => [p.id, p]));
 let cart = [];
 const selection = {};
@@ -409,53 +504,137 @@ function getColor(p, colorId) { return p.colors.find(c => c.id === colorId); }
 function b64EncodeUrl(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function b64DecodeUrl(str) { str = str.replace(/-/g,'+').replace(/_/g,'/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
 
-function renderCatalog() {
-  const grid = document.getElementById('grid');
-  products.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="gallery">
-        ${p.badge ? `<div class="launch-tag">${p.badge}</div>` : ''}
-        <div class="track" id="track-${p.id}">
-          ${p.images.map(src => `<img src="${src}" alt="${p.name}">`).join('')}
-        </div>
-        ${p.images.length > 1 ? `<div class="dots" id="dots-${p.id}">${p.images.map((_,i)=>`<span class="${i===0?'active':''}"></span>`).join('')}</div>` : ''}
-        ${p.images.length > 1 ? `<div class="hint">deslize →</div>` : ''}
-      </div>
-      <div class="card-body">
-        <h2>${p.name}</h2>
-        <p class="price">Por apenas <b>R$ ${p.price}</b></p>
-        <div class="label">Cor</div>
-        <div class="swatches">
-          ${p.colors.map(c => `<button class="swatch ${c.id===selection[p.id].color?'active':''}" data-pid="${p.id}" data-color="${c.id}" style="background:${c.solid}" title="${c.label}"></button>`).join('')}
-        </div>
-        <div class="color-name" id="colorname-${p.id}">${getColor(p,selection[p.id].color).label}</div>
-        <div class="label">Tamanho</div>
-        <div class="sizes">
-          ${p.sizes.map(s => `<button class="size-btn ${s===selection[p.id].size?'active':''}" data-pid="${p.id}" data-size="${s}">${s}</button>`).join('')}
-        </div>
-        <div class="stepper">
-          <button data-action="minus" data-pid="${p.id}">−</button>
-          <div class="qty" id="qty-${p.id}">1</div>
-          <button data-action="plus" data-pid="${p.id}">+</button>
-        </div>
-        <button class="add-btn" data-pid="${p.id}">Adicionar ao carrinho</button>
-      </div>
-    `;
-    grid.appendChild(card);
+const FILTROS = [
+  { id:"todos",      label:"Todos" },
+  { id:"novidades",  label:"Lançamentos" },
+  { id:"vestidos",   label:"Vestidos" },
+  { id:"conjuntos",  label:"Conjuntos" }
+];
 
+let filtroAtivo = "todos";
+let buscaAtiva = "";
+
+function normalizar(s) {
+  return (s || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function produtosVisiveis() {
+  const q = normalizar(buscaAtiva).trim();
+  return products.filter(p => {
+    let passaFiltro = true;
+    if (filtroAtivo === "novidades") passaFiltro = NOVIDADES.includes(p.id);
+    else if (filtroAtivo !== "todos") passaFiltro = CATEGORIA[p.id] === filtroAtivo;
+    if (!passaFiltro) return false;
+    if (!q) return true;
+    const alvo = normalizar(p.name + " " + p.colors.map(c => c.label).join(" ") + " " + p.sizes.join(" "));
+    return q.split(/\s+/).every(t => alvo.includes(t));
+  });
+}
+
+function cardHTML(p) {
+  const ultimas = ULTIMAS_PECAS.includes(p.id);
+  const novo = NOVIDADES.includes(p.id);
+  const precoPix = DESCONTO_PIX > 0 ? (p.price * (1 - DESCONTO_PIX / 100)) : null;
+  return `
+    <div class="gallery">
+      ${ultimas ? `<div class="stock-tag">Últimas peças</div>` : ''}
+      ${novo ? `<div class="launch-tag ${ultimas ? 'stacked' : ''}">Lançamento</div>` : ''}
+      <div class="track" id="track-${p.id}">
+        ${p.images.map(src => `<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}
+      </div>
+      ${p.images.length > 1 ? `<div class="dots" id="dots-${p.id}">${p.images.map((_,i)=>`<span class="${i===0?'active':''}"></span>`).join('')}</div>` : ''}
+      ${p.images.length > 1 ? `<div class="hint">deslize →</div>` : ''}
+    </div>
+    <div class="card-body">
+      <h2>${p.name}</h2>
+      <p class="price">Por apenas <b>R$ ${p.price}</b></p>
+      ${precoPix ? `<p class="pix-line"><b>R$ ${precoPix.toFixed(0)}</b> no PIX</p>` : ''}
+      <div class="meta-row">
+        <span>${p.colors.length} cores</span>
+        <span>·</span>
+        <span>${p.sizes.length > 1 ? 'Tam ' + p.sizes.join(' e ') : 'Tamanho único'}</span>
+      </div>
+      <div class="label">Cor</div>
+      <div class="swatches">
+        ${p.colors.map(c => `<button class="swatch ${c.id===selection[p.id].color?'active':''}" data-pid="${p.id}" data-color="${c.id}" style="background:${c.solid}" title="${c.label}" aria-label="${c.label}"></button>`).join('')}
+      </div>
+      <div class="color-name" id="colorname-${p.id}">${getColor(p,selection[p.id].color).label}</div>
+      <div class="label">Tamanho</div>
+      <div class="sizes">
+        ${p.sizes.map(s => `<button class="size-btn ${s===selection[p.id].size?'active':''}" data-pid="${p.id}" data-size="${s}">${s}</button>`).join('')}
+      </div>
+      <div class="stepper">
+        <button data-action="minus" data-pid="${p.id}" aria-label="Menos">−</button>
+        <div class="qty" id="qty-${p.id}">${selection[p.id].qty}</div>
+        <button data-action="plus" data-pid="${p.id}" aria-label="Mais">+</button>
+      </div>
+      <button class="add-btn" data-pid="${p.id}">Adicionar ao carrinho</button>
+    </div>
+  `;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const lista = produtosVisiveis();
+  const countLine = document.getElementById('countLine');
+
+  if (!lista.length) {
+    grid.innerHTML = '';
+    grid.style.display = 'none';
+    countLine.innerHTML = `<div class="empty"><b>Nenhuma peça encontrada</b>Tente outra busca ou toque em "Todos".</div>`;
+    return;
+  }
+
+  grid.style.display = '';
+  countLine.textContent = `${lista.length} ${lista.length === 1 ? 'peça' : 'peças'}`;
+  grid.innerHTML = lista.map(p => `<div class="card" data-card="${p.id}">${cardHTML(p)}</div>`).join('');
+
+  lista.forEach(p => {
     if (p.images.length > 1) {
       const track = document.getElementById(`track-${p.id}`);
-      const dots = document.getElementById(`dots-${p.id}`).children;
+      const dotsEl = document.getElementById(`dots-${p.id}`);
+      if (!track || !dotsEl) return;
+      const dots = dotsEl.children;
       track.addEventListener('scroll', () => {
         const idx = Math.round(track.scrollLeft / track.clientWidth);
         Array.from(dots).forEach((d,i) => d.classList.toggle('active', i===idx));
       });
     }
   });
+}
 
-  grid.addEventListener('click', (e) => {
+function renderChips() {
+  const box = document.getElementById('chips');
+  box.innerHTML = FILTROS.map(f => {
+    let n;
+    if (f.id === 'todos') n = products.length;
+    else if (f.id === 'novidades') n = products.filter(p => NOVIDADES.includes(p.id)).length;
+    else n = products.filter(p => CATEGORIA[p.id] === f.id).length;
+    return `<button class="chip ${f.id===filtroAtivo?'active':''}" data-filtro="${f.id}">${f.label} (${n})</button>`;
+  }).join('');
+}
+
+function renderCatalog() {
+  renderChips();
+  renderGrid();
+
+  document.getElementById('chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    filtroAtivo = chip.dataset.filtro;
+    renderChips();
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  let debounce;
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    clearTimeout(debounce);
+    const v = e.target.value;
+    debounce = setTimeout(() => { buscaAtiva = v; renderGrid(); }, 150);
+  });
+
+  document.getElementById('grid').addEventListener('click', (e) => {
     const swatch = e.target.closest('.swatch');
     if (swatch) {
       const pid = swatch.dataset.pid;
@@ -529,9 +708,16 @@ document.getElementById('finishBtn').addEventListener('click', () => {
   const base = window.location.origin + window.location.pathname;
   const orderLink = isPreview ? null : `${base}?pedido=${encoded}`;
 
-  let lines = cart.map(l => { const p=productMap[l.pid]; const c=getColor(p,l.color); return `• ${p.name} — ${c.label} — Tam ${l.size} x${l.qty}`; }).join('\n');
-  let text = `Olá! Quero fazer este pedido\n\n${lines}\n\nTotal: R$ ${totalPrice}`;
-  if (orderLink) text += `\n\nVer pedido completo: ${orderLink}`;
+  const totalPecas = cart.reduce((s,l) => s + l.qty, 0);
+  let lines = cart.map(l => {
+    const p = productMap[l.pid]; const c = getColor(p, l.color);
+    const sub = l.qty * p.price;
+    return `• ${p.name}\n   Cor: ${c.label} | Tam: ${l.size} | Qtd: ${l.qty} — R$ ${sub}`;
+  }).join('\n');
+  let text = `Olá, Benja Modas! 👑\nQuero fazer este pedido:\n\n${lines}\n\n────────────\n${totalPecas} ${totalPecas===1?'peça':'peças'} · Total: R$ ${totalPrice}`;
+  if (DESCONTO_PIX > 0) text += `\nNo PIX: R$ ${(totalPrice*(1-DESCONTO_PIX/100)).toFixed(0)}`;
+  if (orderLink) text += `\n\nPedido completo: ${orderLink}`;
+  text += `\n\nPode confirmar disponibilidade e o frete? 😊`;
   document.getElementById('waLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
   document.getElementById('previewNote').style.display = isPreview ? 'block' : 'none';
